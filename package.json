@@ -1,0 +1,67 @@
+{
+  "name": "ashvein-store",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server/index.js\" \"vite --host 0.0.0.0\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "db:generate": "prisma generate && node scripts/compile-client.mjs",
+    "db:validate": "prisma validate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "prisma studio",
+    "setup": "node scripts/setup.mjs",
+    "test": "node scripts/test.mjs",
+    "lint": "eslint server client/src prisma/seed.js scripts tests vite.config.js prisma.config.mjs",
+    "mail:retry": "node server/mail-once.js",
+    "db:check": "node scripts/check-db.mjs",
+    "db:init": "node scripts/init-db.mjs",
+    "db:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-postgres.ps1",
+    "db:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-postgres.ps1 -Stop",
+    "mail:setup": "node scripts/mail-setup.mjs",
+    "mail:check": "node scripts/mail-check.mjs",
+    "sms:check": "node scripts/sms-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/oswald": "^5.3.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "5.3.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.555.0",
+    "nodemailer": "^10.6.2",
+    "pg": "^8.16.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "^7.9.6",
+    "three": "^0.181.2",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@vitejs/plugin-react": "^6.0.0",
+    "concurrently": "^9.2.1",
+    "esbuild": "^0.27.0",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.5.0",
+    "prisma": "7.10.1",
+    "smtp-server": "^3.16.1",
+    "supertest": "^7.1.4",
+    "vite": "8.4.0"
+  },
+  "overrides": {
+    "effect": "^3.22.1"
+  }
+}

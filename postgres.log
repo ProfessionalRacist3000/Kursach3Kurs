@@ -1,0 +1,123 @@
+2026-12-02 12:41:50.766 +05 [18284] LOG:  starting PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit
+2026-12-02 12:41:50.767 +05 [18284] LOG:  listening on IPv4 address "127.0.0.1", port 54329
+2026-12-02 12:41:50.921 +05 [26180] LOG:  database system was shut down at 2026-12-02 12:41:41 +05
+2026-12-02 12:41:50.963 +05 [18284] LOG:  database system is ready to accept connections
+2026-12-02 12:43:28.886 +05 [8572] ERROR:  duplicate key value violates unique constraint "User_email_key"
+2026-12-02 12:43:28.886 +05 [8572] DETAIL:  Key (email)=(qa-b4b20e94@example.test) already exists.
+2026-12-02 12:43:28.886 +05 [8572] STATEMENT:  INSERT INTO "public"."User" ("id","email","name","role","passwordHash","tokenVersion","createdAt") VALUES ($1,$2,$3,CAST($4::text AS "public"."Role"),$5,$6,$7) RETURNING "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."role"::text, "public"."User"."createdAt", "public"."User"."tokenVersion"
+2026-12-02 12:43:30.294 +05 [24448] ERROR:  new row for relation "Product" violates check constraint "Product_stock_nonnegative"
+2026-12-02 12:43:30.294 +05 [24448] DETAIL:  Failing row contains (3e0c6865-309b-4f78-a870-c47a4806e1ba, qa-b4b20e94, qa-b4b20e94, QA product description, 12000, -1, ["M", "L"], /media/tee.svg, t, 6e1183c0-bc53-4414-b57c-4615f47c8009, 2026-12-02 07:43:30.236, 2026-12-02 07:43:30.293).
+2026-12-02 12:43:30.294 +05 [24448] STATEMENT:  UPDATE "public"."Product" SET "stock" = $1, "updatedAt" = $2 WHERE ("public"."Product"."id" = $3 AND 1=1) RETURNING "public"."Product"."id", "public"."Product"."name", "public"."Product"."slug", "public"."Product"."description", "public"."Product"."price", "public"."Product"."stock", "public"."Product"."sizes", "public"."Product"."image", "public"."Product"."featured", "public"."Product"."categoryId", "public"."Product"."createdAt", "public"."Product"."updatedAt"
+2026-12-02 12:43:30.381 +05 [23128] ERROR:  duplicate key value violates unique constraint "Category_slug_key"
+2026-12-02 12:43:30.381 +05 [23128] DETAIL:  Key (slug)=(qa-b4b20e94) already exists.
+2026-12-02 12:43:30.381 +05 [23128] STATEMENT:  INSERT INTO "public"."Category" ("id","name","slug") VALUES ($1,$2,$3) RETURNING "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug"
+2026-12-02 12:43:30.413 +05 [1968] ERROR:  update or delete on table "Category" violates RESTRICT setting of foreign key constraint "Product_categoryId_fkey" on table "Product"
+2026-12-02 12:43:30.413 +05 [1968] DETAIL:  Key (id)=(6e1183c0-bc53-4414-b57c-4615f47c8009) is referenced from table "Product".
+2026-12-02 12:43:30.413 +05 [1968] STATEMENT:  DELETE FROM "public"."Category" WHERE ("public"."Category"."id" = $1 AND 1=1) RETURNING "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug"
+2026-12-02 12:43:30.723 +05 [14728] ERROR:  update or delete on table "Product" violates RESTRICT setting of foreign key constraint "OrderItem_productId_fkey" on table "OrderItem"
+2026-12-02 12:43:30.723 +05 [14728] DETAIL:  Key (id)=(3e0c6865-309b-4f78-a870-c47a4806e1ba) is referenced from table "OrderItem".
+2026-12-02 12:43:30.723 +05 [14728] STATEMENT:  DELETE FROM "public"."Product" WHERE ("public"."Product"."id" = $1 AND 1=1) RETURNING "public"."Product"."id", "public"."Product"."name", "public"."Product"."slug", "public"."Product"."description", "public"."Product"."price", "public"."Product"."stock", "public"."Product"."sizes", "public"."Product"."image", "public"."Product"."featured", "public"."Product"."categoryId", "public"."Product"."createdAt", "public"."Product"."updatedAt"
+2026-12-02 12:43:31.368 +05 [15912] ERROR:  duplicate key value violates unique constraint "Order_userId_idempotencyKey_key"
+2026-12-02 12:43:31.368 +05 [15912] DETAIL:  Key ("userId", "idempotencyKey")=(98a77faf-37e4-4610-849f-7ea13d10ca42, 0ec5a46b-6f55-411f-83f4-9f2102645a6e) already exists.
+2026-12-02 12:43:31.368 +05 [15912] STATEMENT:  INSERT INTO "public"."Order" ("id","userId","idempotencyKey","requestHash","status","total","customerName","email","phone","address","note","emailStatus","emailAttempts","emailNextAttempt","createdAt","updatedAt") VALUES ($1,$2,$3,$4,CAST($5::text AS "public"."OrderStatus"),$6,$7,$8,$9,$10,$11,CAST($12::text AS "public"."EmailStatus"),$13,$14,$15,$16) RETURNING "public"."Order"."id"
+2026-12-02 12:46:50.816 +05 [23248] LOG:  checkpoint starting: time
+2026-12-02 12:47:49.571 +05 [21052] ERROR:  duplicate key value violates unique constraint "User_email_key"
+2026-12-02 12:47:49.571 +05 [21052] DETAIL:  Key (email)=(qa-16685691@example.test) already exists.
+2026-12-02 12:47:49.571 +05 [21052] STATEMENT:  INSERT INTO "public"."User" ("id","email","name","role","passwordHash","tokenVersion","createdAt") VALUES ($1,$2,$3,CAST($4::text AS "public"."Role"),$5,$6,$7) RETURNING "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."role"::text, "public"."User"."createdAt", "public"."User"."tokenVersion"
+2026-12-02 12:47:51.133 +05 [21780] ERROR:  new row for relation "Product" violates check constraint "Product_stock_nonnegative"
+2026-12-02 12:47:51.133 +05 [21780] DETAIL:  Failing row contains (77e02364-bd3d-40c1-b97e-022533acfbec, qa-16685691, qa-16685691, QA product description, 12000, -1, ["M", "L"], /media/tee.svg, t, 2808aa01-3f0f-432e-840b-0adb512b1276, 2026-12-02 07:47:51.073, 2026-12-02 07:47:51.131).
+2026-12-02 12:47:51.133 +05 [21780] STATEMENT:  UPDATE "public"."Product" SET "stock" = $1, "updatedAt" = $2 WHERE ("public"."Product"."id" = $3 AND 1=1) RETURNING "public"."Product"."id", "public"."Product"."name", "public"."Product"."slug", "public"."Product"."description", "public"."Product"."price", "public"."Product"."stock", "public"."Product"."sizes", "public"."Product"."image", "public"."Product"."featured", "public"."Product"."categoryId", "public"."Product"."createdAt", "public"."Product"."updatedAt"
+2026-12-02 12:47:51.217 +05 [2096] ERROR:  duplicate key value violates unique constraint "Category_slug_key"
+2026-12-02 12:47:51.217 +05 [2096] DETAIL:  Key (slug)=(qa-16685691) already exists.
+2026-12-02 12:47:51.217 +05 [2096] STATEMENT:  INSERT INTO "public"."Category" ("id","name","slug") VALUES ($1,$2,$3) RETURNING "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug"
+2026-12-02 12:47:51.250 +05 [18916] ERROR:  update or delete on table "Category" violates RESTRICT setting of foreign key constraint "Product_categoryId_fkey" on table "Product"
+2026-12-02 12:47:51.250 +05 [18916] DETAIL:  Key (id)=(2808aa01-3f0f-432e-840b-0adb512b1276) is referenced from table "Product".
+2026-12-02 12:47:51.250 +05 [18916] STATEMENT:  DELETE FROM "public"."Category" WHERE ("public"."Category"."id" = $1 AND 1=1) RETURNING "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug"
+2026-12-02 12:47:51.469 +05 [10680] ERROR:  update or delete on table "Product" violates RESTRICT setting of foreign key constraint "OrderItem_productId_fkey" on table "OrderItem"
+2026-12-02 12:47:51.469 +05 [10680] DETAIL:  Key (id)=(77e02364-bd3d-40c1-b97e-022533acfbec) is referenced from table "OrderItem".
+2026-12-02 12:47:51.469 +05 [10680] STATEMENT:  DELETE FROM "public"."Product" WHERE ("public"."Product"."id" = $1 AND 1=1) RETURNING "public"."Product"."id", "public"."Product"."name", "public"."Product"."slug", "public"."Product"."description", "public"."Product"."price", "public"."Product"."stock", "public"."Product"."sizes", "public"."Product"."image", "public"."Product"."featured", "public"."Product"."categoryId", "public"."Product"."createdAt", "public"."Product"."updatedAt"
+2026-12-02 12:47:51.984 +05 [26352] ERROR:  duplicate key value violates unique constraint "Order_userId_idempotencyKey_key"
+2026-12-02 12:47:51.984 +05 [26352] DETAIL:  Key ("userId", "idempotencyKey")=(f7736b92-c70c-44a0-9d8a-e08c65ec902c, 09e8c2cc-6650-46c6-bebb-2fa89dc8651b) already exists.
+2026-12-02 12:47:51.984 +05 [26352] STATEMENT:  INSERT INTO "public"."Order" ("id","userId","idempotencyKey","requestHash","status","total","customerName","email","phone","address","note","emailStatus","emailAttempts","emailNextAttempt","createdAt","updatedAt") VALUES ($1,$2,$3,$4,CAST($5::text AS "public"."OrderStatus"),$6,$7,$8,$9,$10,$11,CAST($12::text AS "public"."EmailStatus"),$13,$14,$15,$16) RETURNING "public"."Order"."id"
+2026-12-02 12:50:43.877 +05 [23248] LOG:  checkpoint complete: wrote 2137 buffers (26.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=232.515 s, sync=0.536 s, total=233.061 s; sync files=681, longest=0.007 s, average=0.001 s; distance=10268 kB, estimate=10268 kB; lsn=0/2217338, redo lsn=0/220CE68
+2026-12-02 12:51:50.890 +05 [23248] LOG:  checkpoint starting: time
+2026-12-02 12:51:53.084 +05 [23248] LOG:  checkpoint complete: wrote 20 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.174 s, sync=0.013 s, total=2.195 s; sync files=14, longest=0.002 s, average=0.001 s; distance=48 kB, estimate=9246 kB; lsn=0/2218FA8, redo lsn=0/2218F50
+2026-12-02 12:53:12.191 +05 [18284] LOG:  received fast shutdown request
+2026-12-02 12:53:12.193 +05 [18284] LOG:  aborting any active transactions
+2026-12-02 12:53:12.198 +05 [18284] LOG:  background worker "logical replication launcher" (PID 10080) exited with exit code 1
+2026-12-02 12:53:12.198 +05 [23248] LOG:  shutting down
+2026-12-02 12:53:12.200 +05 [23248] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 12:53:12.213 +05 [23248] LOG:  checkpoint complete: wrote 4 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.006 s, total=0.015 s; sync files=5, longest=0.002 s, average=0.002 s; distance=3 kB, estimate=8322 kB; lsn=0/2219CB0, redo lsn=0/2219CB0
+2026-12-02 12:53:12.236 +05 [18284] LOG:  database system is shut down
+2026-12-02 12:53:37.687 +05 [24908] LOG:  starting PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit
+2026-12-02 12:53:37.688 +05 [24908] LOG:  listening on IPv4 address "127.0.0.1", port 54329
+2026-12-02 12:53:37.843 +05 [26916] LOG:  database system was shut down at 2026-12-02 12:53:12 +05
+2026-12-02 12:53:37.852 +05 [24908] LOG:  database system is ready to accept connections
+2026-12-02 12:54:04.680 +05 [24908] LOG:  received fast shutdown request
+2026-12-02 12:54:04.682 +05 [24908] LOG:  aborting any active transactions
+2026-12-02 12:54:04.686 +05 [24908] LOG:  background worker "logical replication launcher" (PID 23984) exited with exit code 1
+2026-12-02 12:54:04.686 +05 [2324] LOG:  shutting down
+2026-12-02 12:54:04.688 +05 [2324] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 12:54:04.700 +05 [2324] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.003 s, total=0.015 s; sync files=3, longest=0.002 s, average=0.001 s; distance=24 kB, estimate=24 kB; lsn=0/221FD60, redo lsn=0/221FD60
+2026-12-02 12:54:04.713 +05 [24908] LOG:  database system is shut down
+2026-12-02 13:02:46.790 +05 [7904] LOG:  starting PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit
+2026-12-02 13:02:46.791 +05 [7904] LOG:  listening on IPv4 address "127.0.0.1", port 54329
+2026-12-02 13:02:46.833 +05 [13120] LOG:  database system was shut down at 2026-12-02 12:54:04 +05
+2026-12-02 13:02:46.840 +05 [7904] LOG:  database system is ready to accept connections
+2026-12-02 13:07:46.834 +05 [656] LOG:  checkpoint starting: time
+2026-12-02 13:07:47.388 +05 [656] LOG:  checkpoint complete: wrote 5 buffers (0.1%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.542 s, sync=0.006 s, total=0.555 s; sync files=5, longest=0.002 s, average=0.002 s; distance=25 kB, estimate=25 kB; lsn=0/2226558, redo lsn=0/2226500
+2026-12-02 13:09:10.900 +05 [7904] LOG:  could not reserve shared memory region (addr=0000018A64390000) for child 00000000000016B0: error code 487
+2026-12-07 11:07:58.932 +05 [10484] LOG:  starting PostgreSQL 18.7 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit
+2026-12-07 11:07:58.934 +05 [10484] LOG:  listening on IPv4 address "127.0.0.1", port 54329
+2026-12-07 11:07:59.377 +05 [22776] LOG:  database system was interrupted; last known up at 2026-12-02 13:07:47 +05
+2026-12-07 11:08:04.192 +05 [22776] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-07 11:08:04.209 +05 [22776] LOG:  redo starts at 0/2226500
+2026-12-07 11:08:04.209 +05 [22776] LOG:  invalid record length at 0/2226608: expected at least 24, got 0
+2026-12-07 11:08:04.209 +05 [22776] LOG:  redo done at 0/22265D0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-07 11:08:04.218 +05 [9292] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-07 11:08:04.239 +05 [9292] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.011 s, total=0.026 s; sync files=2, longest=0.010 s, average=0.006 s; distance=0 kB, estimate=0 kB; lsn=0/2226608, redo lsn=0/2226608
+2026-12-07 11:08:04.246 +05 [10484] LOG:  database system is ready to accept connections
+2026-12-07 11:28:13.247 +05 [13436] ERROR:  duplicate key value violates unique constraint "User_email_key"
+2026-12-07 11:28:13.247 +05 [13436] DETAIL:  Key (email)=(qa-2da2b41e@example.test) already exists.
+2026-12-07 11:28:13.247 +05 [13436] STATEMENT:  INSERT INTO "public"."User" ("id","email","name","role","passwordHash","tokenVersion","createdAt") VALUES ($1,$2,$3,CAST($4::text AS "public"."Role"),$5,$6,$7) RETURNING "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."role"::text, "public"."User"."createdAt", "public"."User"."tokenVersion"
+2026-12-07 11:28:15.610 +05 [5964] ERROR:  new row for relation "Product" violates check constraint "Product_stock_nonnegative"
+2026-12-07 11:28:15.610 +05 [5964] DETAIL:  Failing row contains (e2f18a54-3abb-44aa-b643-7d8026efb00f, qa-2da2b41e, qa-2da2b41e, QA product description, 12000, -1, ["M", "L"], /media/tee.svg, t, 675e9f92-a37d-474e-97b5-1a252b7fcf43, 2026-12-07 06:28:15.483, 2026-12-07 06:28:15.608).
+2026-12-07 11:28:15.610 +05 [5964] STATEMENT:  UPDATE "public"."Product" SET "stock" = $1, "updatedAt" = $2 WHERE ("public"."Product"."id" = $3 AND 1=1) RETURNING "public"."Product"."id", "public"."Product"."name", "public"."Product"."slug", "public"."Product"."description", "public"."Product"."price", "public"."Product"."stock", "public"."Product"."sizes", "public"."Product"."image", "public"."Product"."featured", "public"."Product"."categoryId", "public"."Product"."createdAt", "public"."Product"."updatedAt"
+2026-12-07 11:28:15.761 +05 [4740] ERROR:  duplicate key value violates unique constraint "Category_slug_key"
+2026-12-07 11:28:15.761 +05 [4740] DETAIL:  Key (slug)=(qa-2da2b41e) already exists.
+2026-12-07 11:28:15.761 +05 [4740] STATEMENT:  INSERT INTO "public"."Category" ("id","name","slug") VALUES ($1,$2,$3) RETURNING "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug"
+2026-12-07 11:28:15.832 +05 [20116] ERROR:  update or delete on table "Category" violates RESTRICT setting of foreign key constraint "Product_categoryId_fkey" on table "Product"
+2026-12-07 11:28:15.832 +05 [20116] DETAIL:  Key (id)=(675e9f92-a37d-474e-97b5-1a252b7fcf43) is referenced from table "Product".
+2026-12-07 11:28:15.832 +05 [20116] STATEMENT:  DELETE FROM "public"."Category" WHERE ("public"."Category"."id" = $1 AND 1=1) RETURNING "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug"
+2026-12-07 11:28:16.112 +05 [24988] ERROR:  update or delete on table "Product" violates RESTRICT setting of foreign key constraint "OrderItem_productId_fkey" on table "OrderItem"
+2026-12-07 11:28:16.112 +05 [24988] DETAIL:  Key (id)=(e2f18a54-3abb-44aa-b643-7d8026efb00f) is referenced from table "OrderItem".
+2026-12-07 11:28:16.112 +05 [24988] STATEMENT:  DELETE FROM "public"."Product" WHERE ("public"."Product"."id" = $1 AND 1=1) RETURNING "public"."Product"."id", "public"."Product"."name", "public"."Product"."slug", "public"."Product"."description", "public"."Product"."price", "public"."Product"."stock", "public"."Product"."sizes", "public"."Product"."image", "public"."Product"."featured", "public"."Product"."categoryId", "public"."Product"."createdAt", "public"."Product"."updatedAt"
+2026-12-07 11:28:16.928 +05 [9680] ERROR:  duplicate key value violates unique constraint "Order_userId_idempotencyKey_key"
+2026-12-07 11:28:16.928 +05 [9680] DETAIL:  Key ("userId", "idempotencyKey")=(9f81dc45-a61d-4775-8a4c-c19cb1f7d08c, a7a9a044-732f-49d8-9cef-691911d7763a) already exists.
+2026-12-07 11:28:16.928 +05 [9680] STATEMENT:  INSERT INTO "public"."Order" ("id","userId","idempotencyKey","requestHash","status","total","customerName","email","phone","address","note","emailStatus","emailAttempts","emailNextAttempt","smsNextAttempt","smsAttempts","createdAt","updatedAt") VALUES ($1,$2,$3,$4,CAST($5::text AS "public"."OrderStatus"),$6,$7,$8,$9,$10,$11,CAST($12::text AS "public"."EmailStatus"),$13,$14,$15,$16,$17,$18) RETURNING "public"."Order"."id"
+2026-12-07 11:33:04.277 +05 [9292] LOG:  checkpoint starting: time
+2026-12-07 11:33:13.461 +05 [9292] LOG:  checkpoint complete: wrote 82 buffers (1.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=9.101 s, sync=0.042 s, total=9.190 s; sync files=77, longest=0.007 s, average=0.001 s; distance=318 kB, estimate=318 kB; lsn=0/2275F98, redo lsn=0/2275F08
+2026-12-07 11:58:04.678 +05 [9292] LOG:  checkpoint starting: time
+2026-12-07 11:58:05.312 +05 [9292] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.287 s, sync=0.023 s, total=0.793 s; sync files=2, longest=0.014 s, average=0.012 s; distance=3 kB, estimate=286 kB; lsn=0/2276DC8, redo lsn=0/2276D70
+2026-12-07 12:02:31.363 +05 [28056] ERROR:  duplicate key value violates unique constraint "User_email_key"
+2026-12-07 12:02:31.363 +05 [28056] DETAIL:  Key (email)=(qa-94781155@example.test) already exists.
+2026-12-07 12:02:31.363 +05 [28056] STATEMENT:  INSERT INTO "public"."User" ("id","email","name","role","passwordHash","tokenVersion","createdAt") VALUES ($1,$2,$3,CAST($4::text AS "public"."Role"),$5,$6,$7) RETURNING "public"."User"."id", "public"."User"."name", "public"."User"."email", "public"."User"."role"::text, "public"."User"."createdAt", "public"."User"."tokenVersion"
+2026-12-07 12:02:33.510 +05 [28612] ERROR:  new row for relation "Product" violates check constraint "Product_stock_nonnegative"
+2026-12-07 12:02:33.510 +05 [28612] DETAIL:  Failing row contains (44c400e3-9712-46f1-81f8-7b50da6fa9b1, qa-94781155, qa-94781155, QA product description, 12000, -1, ["M", "L"], /media/tee.svg, t, 0e88d8d0-392e-4de6-a05f-5d85a628282a, 2026-12-07 07:02:33.397, 2026-12-07 07:02:33.508).
+2026-12-07 12:02:33.510 +05 [28612] STATEMENT:  UPDATE "public"."Product" SET "stock" = $1, "updatedAt" = $2 WHERE ("public"."Product"."id" = $3 AND 1=1) RETURNING "public"."Product"."id", "public"."Product"."name", "public"."Product"."slug", "public"."Product"."description", "public"."Product"."price", "public"."Product"."stock", "public"."Product"."sizes", "public"."Product"."image", "public"."Product"."featured", "public"."Product"."categoryId", "public"."Product"."createdAt", "public"."Product"."updatedAt"
+2026-12-07 12:02:33.745 +05 [9464] ERROR:  duplicate key value violates unique constraint "Category_slug_key"
+2026-12-07 12:02:33.745 +05 [9464] DETAIL:  Key (slug)=(qa-94781155) already exists.
+2026-12-07 12:02:33.745 +05 [9464] STATEMENT:  INSERT INTO "public"."Category" ("id","name","slug") VALUES ($1,$2,$3) RETURNING "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug"
+2026-12-07 12:02:33.805 +05 [11712] ERROR:  update or delete on table "Category" violates RESTRICT setting of foreign key constraint "Product_categoryId_fkey" on table "Product"
+2026-12-07 12:02:33.805 +05 [11712] DETAIL:  Key (id)=(0e88d8d0-392e-4de6-a05f-5d85a628282a) is referenced from table "Product".
+2026-12-07 12:02:33.805 +05 [11712] STATEMENT:  DELETE FROM "public"."Category" WHERE ("public"."Category"."id" = $1 AND 1=1) RETURNING "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug"
+2026-12-07 12:02:34.019 +05 [25296] ERROR:  update or delete on table "Product" violates RESTRICT setting of foreign key constraint "OrderItem_productId_fkey" on table "OrderItem"
+2026-12-07 12:02:34.019 +05 [25296] DETAIL:  Key (id)=(44c400e3-9712-46f1-81f8-7b50da6fa9b1) is referenced from table "OrderItem".
+2026-12-07 12:02:34.019 +05 [25296] STATEMENT:  DELETE FROM "public"."Product" WHERE ("public"."Product"."id" = $1 AND 1=1) RETURNING "public"."Product"."id", "public"."Product"."name", "public"."Product"."slug", "public"."Product"."description", "public"."Product"."price", "public"."Product"."stock", "public"."Product"."sizes", "public"."Product"."image", "public"."Product"."featured", "public"."Product"."categoryId", "public"."Product"."createdAt", "public"."Product"."updatedAt"
+2026-12-07 12:02:34.714 +05 [1080] ERROR:  duplicate key value violates unique constraint "Order_userId_idempotencyKey_key"
+2026-12-07 12:02:34.714 +05 [1080] DETAIL:  Key ("userId", "idempotencyKey")=(e71e7f2c-7b50-4723-9cdf-657f831c1715, 678fe466-598b-4102-a21e-9eef446afc25) already exists.
+2026-12-07 12:02:34.714 +05 [1080] STATEMENT:  INSERT INTO "public"."Order" ("id","userId","idempotencyKey","requestHash","status","total","customerName","email","phone","address","note","emailStatus","emailAttempts","emailNextAttempt","smsNextAttempt","smsAttempts","createdAt","updatedAt") VALUES ($1,$2,$3,$4,CAST($5::text AS "public"."OrderStatus"),$6,$7,$8,$9,$10,$11,CAST($12::text AS "public"."EmailStatus"),$13,$14,$15,$16,$17,$18) RETURNING "public"."Order"."id"
+2026-12-07 12:03:04.313 +05 [9292] LOG:  checkpoint starting: time
+2026-12-07 12:03:08.374 +05 [9292] LOG:  checkpoint complete: wrote 37 buffers (0.5%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.035 s, sync=0.020 s, total=4.062 s; sync files=37, longest=0.001 s, average=0.001 s; distance=54 kB, estimate=263 kB; lsn=0/2284748, redo lsn=0/22846F0
+2026-12-07 12:08:04.383 +05 [9292] LOG:  checkpoint starting: time
+2026-12-07 12:08:05.713 +05 [9292] LOG:  checkpoint complete: wrote 12 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.314 s, sync=0.008 s, total=1.330 s; sync files=13, longest=0.001 s, average=0.001 s; distance=10 kB, estimate=238 kB; lsn=0/2286FC8, redo lsn=0/2286F70

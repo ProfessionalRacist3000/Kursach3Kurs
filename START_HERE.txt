@@ -1,0 +1,20 @@
+ASHVEIN — КУРСОВАЯ ПМ4
+
+1. Установите Node.js 24: https://nodejs.org/en/download
+2. Запустите START.cmd в этой папке. При первом запуске нужен интернет.
+3. Откройте http://localhost:4000/shop
+4. Админка: http://localhost:4000/admin/login
+   Email и пароль — SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD в локальном .env.
+
+Приложение использует настоящий PostgreSQL, который запускается из .local-db
+на порту 54329 без Docker и системной установки.
+Повторный запуск — START.cmd. Остановка API — Ctrl+C.
+Остановка БД — npm.cmd run db:stop. Данные сохраняются.
+
+Подробные команды и все HTTP-маршруты — README.md.
+Проверки — docs/VERIFICATION.md. Защита — docs/DEFENSE.md.
+Критерии ТЗ — docs/CRITERIA.md.
+GitHub и пояснительная записка исключены по запросу заказчика.
+
+ПОЧТА: запустите MAIL_SETUP.cmd. Получатель — ashveinofficial@gmail.com.
+Пароль приложения Gmail вводится локально, скрыто. Инструкция: docs/EMAIL.md.
